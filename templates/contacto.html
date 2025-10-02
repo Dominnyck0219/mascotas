@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiénes Somos - Tu Tienda de Mascotas{% endblock %}
+
+{% block content %}
+  <h2>Quiénes Somos</h2>
+  <p>En <strong>Tu Tienda de Mascotas</strong> creemos que cada mascota merece lo mejor. 
+     Nuestro equipo está formado por amantes de los animales que trabajan día a día 
+     para ofrecer productos de calidad y consejos útiles para el cuidado de tus compañeros peludos.</p>
+
+  <section id="nuestro-equipo">
+    <h3>Conoce a nuestro equipo</h3>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="{{ url_for('static', filename='IMG/team1.jpg') }}" alt="Integrante 1">
+        <h4>Ana Rodríguez</h4>
+        <p>Fundadora & Veterinaria</p>
+      </div>
+      <div class="team-member">
+        <img src="{{ url_for('static', filename='IMG/team2.jpg') }}" alt="Integrante 2">
+        <h4>Carlos Pérez</h4>
+        <p>Desarrollador Web</p>
+      </div>
+      <div class="team-member">
+        <img src="{{ url_for('static', filename='IMG/team3.jpg') }}" alt="Integrante 3">
+        <h4>María López</h4>
+        <p>Community Manager</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

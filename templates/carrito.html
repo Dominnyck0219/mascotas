@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}Carrito - Tu Tienda de Mascotas{% endblock %}
+
+{% block content %}
+  <h2>Tu Carrito</h2>
+
+  {% if carrito %}
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in carrito %}
+        <tr>
+          <td>{{ item.nombre }}</td>
+          <td>${{ "{:,.0f}".format(item.precio) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>Total: ${{ "{:,.0f}".format(total) }}</h3>
+    <a href="{{ url_for('vaciar_carrito') }}" class="btn-shop">Vaciar carrito</a>
+  {% else %}
+    <p>Tu carrito está vacío.</p>
+  {% endif %}
+{% endblock %}

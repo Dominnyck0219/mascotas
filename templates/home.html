@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - Tu Tienda de Mascotas{% endblock %}
+
+{% block content %}
+  <!-- Sección Hero -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Tu mascota, nuestra prioridad</h1>
+      <p>Encuentra los mejores productos y consejos para su cuidado.</p>
+      <a href="{{ url_for('ver_productos') }}" class="btn-shop">Ir a la tienda</a>
+    </div>
+    <figure class="hero-img">
+      <img src="{{ url_for('static', filename='IMG/mascota2.jpg') }}" alt="Mujer y niña con su perro">
+    </figure>
+  </div>
+
+  <!-- Sección de bienvenida -->
+  <section id="bienvenida">
+    <h2>Bienvenido a Tu Tienda de Mascotas</h2>
+    <p>Ofrecemos productos de calidad y consejos para el cuidado de tus mejores amigos peludos.</p>
+  </section>
+
+  <!-- Sección de destacados (ejemplo de agregado) -->
+  <section id="destacados">
+    <h2>Nuestros Destacados</h2>
+    <div class="product-list">
+      <div class="product-card">
+        <img src="{{ url_for('static', filename='IMG/producto1.jpg') }}" alt="Tapetes Petys">
+        <h3>Tapetes Petys</h3>
+        <p>Tapetes absorbentes para mascotas.</p>
+      </div>
+      <div class="product-card">
+        <img src="{{ url_for('static', filename='IMG/producto2.jpg') }}" alt="Nutre Can">
+        <h3>Nutre Can</h3>
+        <p>Alimento ideal para razas grandes.</p>
+      </div>
+      <div class="product-card">
+        <img src="{{ url_for('static', filename='IMG/producto3.jpg') }}" alt="Juguete Interactivo">
+        <h3>Juguete Interactivo</h3>
+        <p>Perfecto para mantener a tu mascota activa y feliz.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

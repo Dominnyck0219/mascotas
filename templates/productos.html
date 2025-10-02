@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block title %}Productos - Tu Tienda de Mascotas{% endblock %}
+
+{% block content %}
+  <h2>Productos Disponibles</h2>
+
+  <div class="product-list">
+    {% for p in productos %}
+      <div class="product-card">
+        <img src="{{ url_for('static', filename='IMG/' ~ p.imagen) }}" alt="{{ p.nombre }}">
+        <h3>{{ p.nombre }}</h3>
+        <p>Precio: ${{ "{:,.0f}".format(p.precio) }}</p>
+        <a href="{{ url_for('agregar_carrito', producto_id=p.id) }}" class="btn-shop">Agregar al carrito</a>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
